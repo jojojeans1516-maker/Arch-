@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="description" content="MangaFlix : animés et mangas en streaming. Nouveautés et tendances, 100 % gratuit.">
+<title>MangaFlix — Animés et mangas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0A0A0B;--s1:#141417;--s2:#1F1F24;--line:#2E2E35;--tx:#F5F5F5;--mu:#A1A1AA;--red:#D90F23;--red2:#FF5A66;--disp:'Bebas Neue',Impact,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--body);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:.03em;margin:0}
+.logo{font:400 30px var(--disp);letter-spacing:.06em;text-decoration:none}.logo b{color:#E11D2E;font-weight:400}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:linear-gradient(#0A0A0Bf2,#0A0A0Bcc);backdrop-filter:blur(8px)}
+.dn{display:none;gap:4px;flex:1}.dn a,.bn a{text-decoration:none;color:var(--mu);font-weight:600}.dn a{padding:10px 12px;border-radius:8px}.dn a.on,.dn a:hover{color:#fff}
+.sp{flex:1}.ib{width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:#fff;text-decoration:none}.ib:hover{background:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;border:1.5px solid transparent;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{background:#B80C1D}.btn.ghost{background:rgba(0,0,0,.4);border-color:#fff}.btn.ghost:hover{background:#ffffff22}.btn.w{background:#fff;color:#0A0A0B}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#0F0F12;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bn a{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px}.bn a.on{color:var(--red2)}
+svg{display:block}
+.hero{position:relative;min-height:540px;margin-top:-64px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(circle at 72% 28%,var(--a),transparent 58%),linear-gradient(135deg,var(--b),#0f0f12)}
+.hero:before{content:"";position:absolute;left:-30%;top:36%;width:160%;height:10px;background:#ffffff29;transform:rotate(-38deg)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0A0A0B8c,#0A0A0B00 30%,#0A0A0Bbf 72%,var(--bg))}
+.hc{position:relative;z-index:1;padding:0 16px 28px;max-width:640px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;background:var(--red);padding:3px 9px;border-radius:4px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(52px,12vw,104px);line-height:.92}.meta{color:#E4E4E7;font-size:13px}.hero p{margin:0;color:#D4D4D8;max-width:52ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1;min-width:130px}
+.dots{display:flex;gap:6px}.dots button{width:26px;height:26px;background:none;border:0;display:grid;place-items:center;padding:0}.dots i{display:block;width:8px;height:4px;border-radius:2px;background:#6b6b74}.dots .on i{width:22px;background:var(--red)}
+main{max-width:1280px;margin:0 auto}.pad{padding:0 16px}
+.chips{display:flex;gap:8px;padding:20px 16px 4px;overflow-x:auto}.chip{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--s2);color:#E4E4E7;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}.chip.on{background:var(--red);color:#fff}
+.sec{margin-top:28px}.sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px;margin-bottom:10px}.sh h2{font-size:30px}.sh a{color:var(--red2);font-weight:600;text-decoration:none;font-size:14px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x proximity}.row>*{scroll-snap-align:start}
+.card{flex:none;width:128px;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:7px}.card small{color:var(--mu);font-size:12px}
+.po{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b));display:flex;align-items:flex-end;transition:transform .2s}
+.card:hover .po{transform:translateY(-4px)}
+.po i{position:absolute;left:-20%;top:34%;width:140%;height:6px;background:#ffffff24;transform:rotate(-35deg)}.po:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000b)}
+.po span{position:relative;z-index:1;padding:10px;font:400 22px/1 var(--disp);letter-spacing:.03em}.po em{position:absolute;z-index:2;top:8px;left:8px;background:var(--red);font:700 10px var(--body);letter-spacing:.06em;padding:3px 6px;border-radius:4px;font-style:normal}
+.rk{flex:none;display:flex;align-items:flex-end}.rk b{font:400 96px/.8 var(--disp);color:var(--bg);-webkit-text-stroke:2px #8b8b94;margin-right:-14px;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px 12px;padding:16px}.grid .card{width:auto}
+.ph{padding:24px 16px 0}.ph h1{font-size:44px}.ph p{color:var(--mu);margin:4px 0 0}
+.sbox{display:flex;align-items:center;gap:10px;margin:16px;height:52px;padding:0 14px;border-radius:10px;background:var(--s2);border:1px solid var(--line)}.sbox input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:16px}.sbox input::placeholder{color:var(--mu)}.sbox:focus-within{border-color:#fff}
+.empty{padding:32px 16px;color:var(--mu)}
+.prem{margin:32px 16px 0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#B3121F,#3a0a10 60%,#14090b);border:1px solid #4a1a20}.prem h2{font-size:34px}.prem h2 span{background:#fff;color:#B3121F;padding:0 8px;border-radius:4px}
+.plans{display:grid;gap:14px;padding:20px 16px}.plan{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}.plan.best{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.plan h3{font-size:30px}.price{font:400 44px/1 var(--disp)}.price small{font:400 14px var(--body);color:var(--mu)}.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#D4D4D8}.plan li:before{content:"✓ ";color:var(--red2);font-weight:700}
+.form{max-width:420px;margin:0 auto;padding:32px 16px;display:grid;gap:14px}.form h1{font-size:44px}.f{display:grid;gap:6px}.f label{font-weight:600;font-size:14px}.f input{height:48px;border-radius:8px;border:1px solid var(--line);background:var(--s2);padding:0 14px;font-size:16px}.f input:focus{border-color:#fff;outline:0}
+.err{color:#FF8A93;font-size:13px;min-height:18px}.alt{color:var(--mu);text-align:center}.alt a{color:var(--red2);font-weight:600}.note{color:var(--mu);font-size:12px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--tx);padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}
+.dh{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px}.dh .po{aspect-ratio:2/3}.dh h2{font-size:34px;line-height:1}.dh .meta{margin:6px 0}.dc{padding:0 20px 20px;display:grid;gap:14px}.dc p{margin:0;color:#D4D4D8}.x{position:absolute;top:8px;right:8px;background:#000a}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0A0A0B;font-weight:600;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+select,textarea{font:inherit;color:inherit}.f select,.f textarea{border-radius:8px;border:1px solid var(--line);background:var(--s2);padding:12px 14px;font-size:16px}.f textarea{min-height:96px;resize:vertical}.f input[type=color]{padding:4px;width:100%}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.pi small{color:var(--mu);margin-left:6px}
+footer{margin-top:40px;padding:24px 16px;border-top:1px solid var(--line);color:var(--mu);font-size:13px}
+@media(min-width:820px){body{padding-bottom:0}.bn{display:none}.dn{display:flex}header.top{padding:10px 32px}.hero{min-height:640px}.hc{padding:0 32px 56px}.row,.sh,.chips,.ph,.grid{padding-left:32px;padding-right:32px}.card{width:168px}.sbox{margin:24px 32px}.plans{grid-template-columns:repeat(3,1fr);padding:24px 32px}.prem{margin:40px 32px 0;flex-direction:row;align-items:center;justify-content:space-between}.grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.dh{grid-template-columns:170px 1fr}#toast{bottom:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="#/" aria-label="MangaFlix, accueil">MANGA<b>FLIX</b></a>
+<nav class="dn" aria-label="Navigation principale"><a href="#/" data-r="">Accueil</a><a href="#/animes" data-r="animes">Animés</a><a href="#/mangas" data-r="mangas">Mangas</a><a href="#/premium" data-r="premium">Gratuit</a></nav>
+<span class="sp"></span>
+<a class="ib" href="#/recherche" aria-label="Rechercher"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+<a class="btn sm" id="hauth" href="#/connexion">Se connecter</a>
+</header>
+<main id="app"></main>
+<nav class="bn" aria-label="Navigation mobile">
+<a href="#/" data-r=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="#/recherche" data-r="recherche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Recherche</a>
+<a href="#/animes" data-r="animes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Animés</a>
+<a href="#/mangas" data-r="mangas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>Mangas</a>
+<a href="#/compte" data-r="compte"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Compte</a>
+</nav>
+<dialog id="dlg" aria-label="Détails"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const D=[
+["Lame d'Écarlate","anime","Action · Fantasy",2026,"24 épisodes",4.8,"#B3121F","#2a0a0e","Un forgeron sans passé hérite d'une épée qui se nourrit des souvenirs de ses ennemis.",1],
+["Étoile Noire","anime","Sci-fi",2026,"24 épisodes",4.6,"#1f2a4a","#0b0b10","À bord d'une station abandonnée, une équipière découvre que l'étoile voisine s'éteint volontairement.",1],
+["Sakura Protocol","anime","Romance",2026,"13 épisodes",4.4,"#8a1c4a","#120a0e","Deux ingénieurs rivaux réparent un robot-jardinier et un secret de famille.",1],
+["Neon Ronin","anime","Cyberpunk",2026,"10 épisodes",4.5,"#4a4a55","#0d0d10","Un samouraï reprogrammé traque les maîtres d'une mégapole sous la pluie.",1],
+["Lune d'Acier","anime","Mecha",2026,"26 épisodes",4.3,"#8a1f12","#150a08","Sur la face cachée de la Lune, des pilotes adolescents défendent la dernière colonie.",1],
+["Crimson Dojo","anime","Arts martiaux",2025,"36 épisodes",4.9,"#C4121F","#120708","Un dojo en ruines, un tournoi interdit et un maître qui refuse de se battre.",0],
+["Oni Academy","anime","Action",2025,"24 épisodes",4.5,"#7a3a0c","#120c08","Dans une académie réservée aux descendants d'ogres, un élève humain cache sa vraie nature.",0],
+["Dernier Veilleur","anime","Aventure",2024,"48 épisodes",4.7,"#14424a","#080f10","Le gardien d'un phare traverse l'océan pour rallumer les étoiles.",0],
+["Cœur de Cendre","manga","Drame",2023,"142 chapitres",4.8,"#9c1522","#110809","Après l'incendie de son village, une cartographe dessine ce que le feu a effacé.",0],
+["L'Archiviste","manga","Mystère",2024,"88 chapitres",4.6,"#3c4150","#0c0d10","Dans une bibliothèque sans fin, chaque livre contient la dernière journée de son lecteur.",1],
+["Tempête Rouge","manga","Shōnen",2021,"210 chapitres",4.9,"#8a0f2a","#10090c","Un jeune pêcheur défie la tempête qui a emporté son père.",0],
+["Kitsune Blues","manga","Fantasy",2025,"54 chapitres",4.4,"#4a3a7a","#0d0b12","Une renarde à neuf queues ouvre un café de jazz pour esprits fatigués.",1],
+["Ronde Nocturne","manga","Seinen",2022,"31 chapitres",4.5,"#5a5a64","#0e0e11","Un agent de nuit découvre que les rues de sa ville changent à minuit.",0],
+["Hôtel des Spectres","manga","Surnaturel",2024,"76 chapitres",4.6,"#5a1f5f","#0f0a11","Le réceptionniste d'un hôtel hanté doit satisfaire des clients disparus depuis des siècles.",1],
+["Ciel Brisé","manga","Fantasy",2023,"97 chapitres",4.5,"#2b3a55","#0b0c10","Quand le ciel se fissure, une apprentie forgeronne répare le monde avec de l'or.",0]
+].map((a,i)=>({i,t:a[0],k:a[1],g:a[2],y:a[3],n:a[4],r:a[5],c:a[6],d:a[7],s:a[8],w:a[9]}));
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const LS={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let list=LS.get('mf_list',[]).map(String),user=LS.get('mf_user',null),slide=0,timer,adm=sessionStorage.getItem('mf_adm')||'',pub=[];const NB=D.length;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hx=c=>/^#[0-9a-fA-F]{6}$/.test(c)?c:'#B3121F',https=u=>/^https:\/\/\S+$/.test(u||'')?u:'';
+const mk=p=>({i:p.id,t:esc(p.t),k:p.k==='manga'?'manga':'anime',g:esc(p.g),y:esc(p.y),n:esc(p.n),r:'—',c:hx(p.c),d:hx(p.d),s:esc(p.s),w:1,img:esc(https(p.img)),url:https(p.url)});
+const find=k=>D.find(d=>String(d.i)===String(k));
+function sync(){D.length=NB;pub.forEach(p=>D.push(mk(p)))}
+async function loadPub(){try{const r=await fetch('/api/catalog',{cache:'no-store'});if(!r.ok)return;pub=await r.json();sync();if(/^(#\/?(animes|mangas)?)?$/.test(location.hash))route()}catch{}}
+function play(k){const d=find(k);if(d&&d.url)window.open(d.url,'_blank','noopener');else toast('Lecteur indisponible pour ce titre pour le moment.')}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const po=d=>`<div class="po" style="--a:${d.c};--b:${d.d}"><i></i>${d.img?`<img src="${d.img}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}${d.w?'<em>NOUVEAU</em>':''}<span>${d.t}</span></div>`;
+const card=d=>`<button class="card" data-id="${d.i}" aria-label="${d.t}, ${d.g}">${po(d)}<small>${d.g} · ${d.y}</small></button>`;
+const rank=(d,i)=>`<div class="rk"><b aria-hidden="true">${i+1}</b>${card(d)}</div>`;
+const sec=(t,h,more)=>`<section class="sec"><div class="sh"><h2>${t}</h2>${more?`<a href="${more}">Voir tout</a>`:''}</div><div class="row">${h}</div></section>`;
+const FEAT=[0,5,9,7];
+function hero(){const d=D[FEAT[slide]];return `<div class="hero" style="--a:${d.c};--b:${d.d}"><div class="hc"><span class="tag">${d.k==='anime'?'ANIMÉ':'MANGA'} À LA UNE</span><h1>${d.t.toUpperCase()}</h1><div class="meta">${d.y} · ${d.n} · ${d.g} · ★ ${d.r}</div><p>${d.s}</p><div class="acts"><button class="btn" data-play="${d.i}">▶ ${d.k==='anime'?'Regarder':'Lire'}</button><button class="btn ghost" data-id="${d.i}">Détails</button></div><div class="dots">${FEAT.map((_,j)=>`<button data-sl="${j}" class="${j===slide?'on':''}" aria-label="Diapositive ${j+1}"><i></i></button>`).join('')}</div></div></div>`}
+function setSlide(n){slide=n;const h=$('#hero');if(h)h.innerHTML=hero()}
+const foot=`<footer>© 2026 MangaFlix. Projet de démonstration : les titres d'exemple sont fictifs. <a href="#/admin">Administration</a></footer>`;
+const tabs=a=>`<div class="chips"><a class="chip ${a===''?'on':''}" href="#/">Tout</a><a class="chip ${a==='animes'?'on':''}" href="#/animes">Animés</a><a class="chip ${a==='mangas'?'on':''}" href="#/mangas">Mangas</a></div>`;
+const V={
+'':()=>`<div id="hero">${hero()}</div>${tabs('')}
+${sec('NOUVEAUTÉS',D.filter(d=>d.w).map(card).join(''))}
+${sec('TENDANCES',[10,5,0,8,7].map((n,i)=>rank(D[n],i)).join(''),'#/animes')}
+<section class="prem"><div><h2>MANGAFLIX <span>GRATUIT</span></h2><p>Tout le catalogue est gratuit, sans abonnement, pour le moment.</p></div><a class="btn w" href="#/inscription">Créer un compte gratuit</a></section>
+${sec('ANIMÉS POPULAIRES',D.filter(d=>d.k==='anime').map(card).join(''),'#/animes')}
+${sec('MANGAS POPULAIRES',D.filter(d=>d.k==='manga').map(card).join(''),'#/mangas')}${foot}`,
+animes:()=>cat('anime','Animés','Séries et films, nouveautés chaque semaine.'),
+mangas:()=>cat('manga','Mangas','Chapitres à lire en ligne, dans le sens de lecture japonais.'),
+recherche:()=>`<div class="ph"><h1>RECHERCHE</h1></div><label class="sbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Rechercher</span><input id="q" type="search" placeholder="Titre, genre, animé ou manga…" autocomplete="off"></label><div id="res" class="grid">${D.map(card).join('')}</div>${foot}`,
+premium:()=>`<div class="ph"><h1>TOUT EST GRATUIT</h1><p>MangaFlix est entièrement gratuit pour le moment : aucun abonnement, aucune carte bancaire.</p></div><div class="plans" style="grid-template-columns:1fr;max-width:520px"><div class="plan best"><h3>Gratuit</h3><div class="price">0 <small>FCFA</small></div><ul><li>Tout le catalogue d'animés et de mangas</li><li>Nouveautés dès leur publication</li><li>Ma liste personnelle</li><li>Aucun abonnement</li></ul><a class="btn" href="#/inscription">Créer un compte gratuit</a></div></div><p class="note pad">Une offre Premium pourra être proposée plus tard. Aujourd'hui, tout est gratuit.</p>${foot}`,
+connexion:()=>auth(false),inscription:()=>auth(true),
+admin:()=>'<div id="adm"></div>',
+compte:()=>{if(!user){location.hash='#/connexion';return''}const L=D.filter(d=>list.includes(String(d.i)));return `<div class="ph"><h1>MON COMPTE</h1><p>${user.name||user.email}</p><p><button class="btn ghost sm" data-out style="margin-top:12px">Se déconnecter</button></p></div><div class="sh" style="margin-top:24px"><h2>MA LISTE</h2></div>${L.length?`<div class="grid">${L.map(card).join('')}</div>`:`<p class="empty">Votre liste est vide. Ouvrez un titre et choisissez « + Ma liste ».</p>`}${foot}`}
+};
+function cat(k,t,s){const items=D.filter(d=>d.k===k);return `<div class="ph"><h1>${t.toUpperCase()}</h1><p>${s}</p></div>${tabs(k+'s')}${sec('NOUVEAUTÉS',items.filter(d=>d.w).map(card).join(''))}<div class="sh" style="margin-top:28px"><h2>TOUT LE CATALOGUE</h2></div><div class="grid" style="padding-top:0">${items.map(card).join('')}</div>${foot}`}
+function auth(su){return `<form class="form" id="af" novalidate><h1>${su?'CRÉER UN COMPTE':'CONNEXION'}</h1>${su?`<div class="f"><label for="nm">Nom</label><input id="nm" autocomplete="name"></div>`:''}<div class="f"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" inputmode="email"></div><div class="f"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${su?'new-password':'current-password'}"></div>${su?`<div class="f"><label for="pc">Confirmer le mot de passe</label><input id="pc" type="password" autocomplete="new-password"></div>`:''}<div class="err" role="alert" id="er"></div><button class="btn" type="submit">${su?'Créer mon compte':'Se connecter'}</button><p class="alt">${su?'Déjà inscrit ? <a href="#/connexion">Se connecter</a>':'Nouveau ici ? <a href="#/inscription">Créer un compte</a>'}</p><p class="note">Version de démonstration : aucun mot de passe n'est enregistré ni envoyé.</p></form>`}
+function route(){const r=(location.hash.replace(/^#\//,'')||'').split('?')[0],v=V[r]||V[''];app.innerHTML=v();window.scrollTo(0,0);if(r==='admin')initAdmin();
+document.querySelectorAll('[data-r]').forEach(a=>{const on=a.dataset.r===r;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+$('#hauth').hidden=!!user;clearInterval(timer);
+if(r===''&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>setSlide((slide+1)%FEAT.length),6500);
+const T={admin:'Administration',animes:'Animés',mangas:'Mangas',recherche:'Recherche',premium:'Gratuit',connexion:'Connexion',inscription:'Inscription',compte:'Mon compte'};document.title=(T[r]?T[r]+' — ':'')+'MangaFlix'}
+function open(i){const d=find(i),on=list.includes(String(d.i));dlg.innerHTML=`<button class="ib x" data-close aria-label="Fermer">✕</button><div class="dh">${po(d)}<div><h2>${d.t}</h2><div class="meta">${d.y} · ${d.n} · ★ ${d.r}</div><div class="meta">${d.k==='anime'?'Animé':'Manga'} · ${d.g}</div></div></div><div class="dc"><p>${d.s}</p><div class="acts"><button class="btn" data-play="${i}">▶ ${d.k==='anime'?'Regarder':'Lire'}</button><button class="btn ghost" data-fav="${i}">${on?'✓ Dans ma liste':'+ Ma liste'}</button></div></div>`;dlg.showModal()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-play],[data-fav],[data-sl],[data-close],[data-out]');if(e.target===dlg){dlg.close();return}if(!t)return;const q=k=>t.dataset[k];
+if(q('id')!==undefined)open(q('id'));else if(q('play')!==undefined)play(q('play'));
+else if(q('fav')!==undefined){const i=String(q('fav'));list=list.includes(i)?list.filter(x=>x!==i):[...list,i];LS.set('mf_list',list);t.textContent=list.includes(i)?'✓ Dans ma liste':'+ Ma liste';toast(list.includes(i)?'Ajouté à votre liste':'Retiré de votre liste')}
+else if(q('sl')!==undefined){setSlide(+q('sl'));clearInterval(timer)}
+else if('close' in t.dataset)dlg.close();else if('out' in t.dataset){user=null;LS.set('mf_user',null);toast('Vous êtes déconnecté');location.hash='#/'}});
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=norm(e.target.value.trim()),r=D.filter(d=>norm(d.t+' '+d.g+' '+d.k).includes(q));$('#res').innerHTML=r.length?r.map(card).join(''):'<p class="empty">Aucun résultat. Essayez un autre titre ou un genre.</p>'});
+document.addEventListener('submit',e=>{if(e.target.id!=='af')return;e.preventDefault();const g=i=>($('#'+i)||{}).value||'',su=!!$('#nm'),em=g('em').trim(),pw=g('pw');let m='';
+if(su&&!g('nm').trim())m='Entrez votre nom.';else if(!/^\S+@\S+\.\S+$/.test(em))m='Entrez une adresse e-mail valide.';else if(pw.length<8)m='Le mot de passe doit contenir au moins 8 caractères.';else if(su&&pw!==g('pc'))m='Les deux mots de passe ne correspondent pas.';
+$('#er').textContent=m;if(m)return;user={email:em,name:su?g('nm').trim():''};LS.set('mf_user',user);toast(su?'Compte créé. Bienvenue !':'Connexion réussie');location.hash='#/compte'});
+const api=async b=>{const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:adm,...b})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Service indisponible : le site doit être déployé avec ses fonctions Netlify.');return j};
+function initAdmin(){const b=$('#adm');if(adm){panel();return}b.innerHTML=`<form class="form" id="lf" novalidate><h1>ADMINISTRATION</h1><div class="f"><label for="ap">Mot de passe administrateur</label><input id="ap" type="password" autocomplete="current-password"></div><div class="err" role="alert" id="er"></div><button class="btn" type="submit">Accéder</button></form>`}
+function panel(){const o=(i)=>(document.getElementById(i)||{}).value;$('#adm').innerHTML=`<div class="ph"><h1>PUBLIER UN TITRE</h1><p>Un titre publié apparaît tout de suite pour tous les visiteurs.</p><p><button class="btn ghost sm" data-adout style="margin-top:12px">Quitter l'administration</button></p></div>
+<form class="form" id="pf" novalidate style="max-width:560px;margin:0;padding-bottom:8px"><div class="f"><label for="pt">Titre</label><input id="pt" maxlength="80"></div><div class="cols"><div class="f"><label for="pk">Type</label><select id="pk"><option value="anime">Animé</option><option value="manga">Manga</option></select></div><div class="f"><label for="py">Année</label><input id="py" type="number" min="1950" max="2100" value="2026"></div></div><div class="cols"><div class="f"><label for="pg">Genre</label><input id="pg" maxlength="40" placeholder="Action · Fantasy"></div><div class="f"><label for="pn">Épisodes ou chapitres</label><input id="pn" maxlength="30" placeholder="12 épisodes"></div></div><div class="f"><label for="ps">Synopsis</label><textarea id="ps" maxlength="500"></textarea></div><div class="f"><label for="pu">Lien de lecture (https)</label><input id="pu" type="url" placeholder="https://…"></div><div class="f"><label for="pi">Lien de l'affiche (https, facultatif)</label><input id="pi" type="url" placeholder="https://…"></div><div class="cols"><div class="f"><label for="pc1">Couleur principale</label><input id="pc1" type="color" value="#B3121F"></div><div class="f"><label for="pc2">Couleur sombre</label><input id="pc2" type="color" value="#14090B"></div></div><div class="err" role="alert" id="er"></div><button class="btn" type="submit">Publier</button></form>
+<div class="sh" style="margin-top:28px"><h2>TITRES PUBLIÉS</h2></div>${pub.length?pub.map(p=>`<div class="pi"><span>${esc(p.t)}<small>${p.k==='manga'?'Manga':'Animé'}</small></span><button class="btn ghost sm" data-del="${esc(p.id)}">Supprimer</button></div>`).join(''):'<p class="empty">Aucun titre publié pour le moment.</p>'}`}
+document.addEventListener('submit',async e=>{const id=e.target.id;if(id!=='lf'&&id!=='pf')return;e.preventDefault();const g=i=>(document.getElementById(i)||{}).value||'',er=m=>$('#er').textContent=m;
+try{if(id==='lf'){adm=g('ap');const j=await api({action:'check'});pub=j;sync();sessionStorage.setItem('mf_adm',adm);panel();return}
+const t=g('pt').trim(),s=g('ps').trim();if(!t||!s)return er('Le titre et le synopsis sont obligatoires.');
+for(const k of['pu','pi'])if(g(k)&&!/^https:\/\/\S+$/.test(g(k)))return er('Les liens doivent commencer par https://');
+er('');const item={t,k:g('pk'),y:g('py'),g:g('pg').trim(),n:g('pn').trim(),s,url:g('pu'),img:g('pi'),c:g('pc1'),d:g('pc2')};
+pub=await api({action:'add',item});sync();panel();toast('Titre publié')}
+catch(x){if(id==='lf'){adm='';er(x.message)}else er(x.message)}});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-adout],[data-del]');if(!t)return;
+if('adout' in t.dataset){adm='';sessionStorage.removeItem('mf_adm');initAdmin();return}
+if(!confirm('Supprimer ce titre ?'))return;try{pub=await api({action:'delete',id:t.dataset.del});sync();panel();toast('Titre supprimé')}catch(x){toast(x.message)}});
+addEventListener('hashchange',route);route();loadPub();
+</script>
+</body>
+</html>
